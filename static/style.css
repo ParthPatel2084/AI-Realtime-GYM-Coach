@@ -282,30 +282,55 @@
   color: var(--text-primary) !important;
 }
 
-[data-baseweb="popover"] > div,
-[data-baseweb="menu"],
-[role="listbox"] {
+[data-baseweb="popover"] > div {
   background-color: var(--bg-surface) !important;
   border: 1px solid var(--border-strong) !important;
   border-radius: var(--radius-sm) !important;
   color: var(--text-primary) !important;
   box-shadow: var(--shadow-md) !important;
+  overflow: hidden !important;
 }
 
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"],
+[role="listbox"],
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stSelectboxVirtualDropdownEmpty"] {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+}
+
+[data-testid="stSelectboxVirtualDropdown"] > div,
+[data-testid="stSelectboxVirtualDropdown"] > div > div {
+  background-color: transparent !important;
+}
+
+[data-baseweb="popover"] [role="option"],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"],
 div[role="option"],
 li[role="option"] {
   font-family: var(--font-sans);
   color: var(--text-primary) !important;
   background-color: transparent !important;
   border-radius: 6px;
-  transition: background-color var(--transition-base);
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
+[data-baseweb="popover"] [role="option"] *,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] * {
+  color: inherit !important;
+}
+
+[data-baseweb="popover"] [role="option"]:hover,
+[data-baseweb="popover"] [role="option"][aria-selected="true"],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"],
 div[role="option"]:hover,
 li[role="option"]:hover,
 div[role="option"][aria-selected="true"],
 li[role="option"][aria-selected="true"] {
-  background-color: rgba(16, 185, 129, 0.16) !important;
+  background-color: rgba(16, 185, 129, 0.22) !important;
   color: #ffffff !important;
 }
 
